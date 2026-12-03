@@ -155,6 +155,7 @@ jobs:
           tags: car-crash-ai-web:ci
           cache-from: type=gha,scope=web
           cache-to: type=gha,mode=max,scope=web
+          build-args: SECURITY_REFRESH=${{ github.run_id }}
       - name: Web image runs as non-root
         run: test "$(docker run --rm --entrypoint id car-crash-ai-web:ci -u)" = "10001"
       - name: Web image vulnerability scan (Trivy, fixable HIGH/CRITICAL fail the build)
@@ -181,6 +182,7 @@ jobs:
           tags: car-crash-ai-backend:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          build-args: SECURITY_REFRESH=${{ github.run_id }}
       - name: Image runs as non-root
         run: test "$(docker run --rm --entrypoint id car-crash-ai-backend:ci -u)" = "10001"
       - name: Vulnerability scan (Trivy, fixable HIGH/CRITICAL fail the build)

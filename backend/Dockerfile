@@ -25,6 +25,9 @@ FROM ${PYTHON_IMAGE} AS runtime
 
 # Apply Debian security updates (the pinned base can lag behind fixes; Trivy
 # gates the result), then add the shared libraries weasyprint (PDFs) needs.
+# CI passes its run id so this layer reruns on every build instead of coming
+# from the build cache with older packages.
+ARG SECURITY_REFRESH=unset
 RUN apt-get update && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends \
         libpango-1.0-0 libpangoft2-1.0-0 libpangocairo-1.0-0 \
