@@ -15,6 +15,9 @@ RUN npm run build
 # --- runtime: only the standalone server, non-root ---------------------------
 FROM ${NODE_IMAGE} AS runtime
 # Apply Alpine security fixes (the pinned base can lag; Trivy gates the result).
+# CI passes its run id so this layer reruns on every build instead of coming
+# from the build cache with older packages.
+ARG SECURITY_REFRESH=unset
 RUN apk upgrade --no-cache \
     && addgroup -S -g 10001 app && adduser -S -u 10001 -G app app \
     # npm isn't needed to run the server, and its bundled packages are the
